@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SesiónNoLograda/claro -> RecuperarCuenta/claro. Lo controla RecuperarActivity.java -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:clipToPadding="false"
+    tools:context=".ui.publico.RecuperarActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/txtLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.05"
+            android:textSize="20sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Seguimiento de Innovación e Impacto"
+            android:textColor="@color/suave" />
+
+        <TextView
+            android:id="@+id/txtRegresar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:fontFamily="sans-serif-medium"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:text="‹ Regresar a Inicio de Sesión"
+            android:textColor="@color/rojo"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Acceso a tu cuenta"
+            android:textColor="@color/texto"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Paso 1: pedir el correo -->
+        <LinearLayout
+            android:id="@+id/paso1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Ingrese su correo para reestablecer su contraseña:"
+                android:textColor="@color/suave" />
+
+            <TextView
+                style="@style/Etiqueta"
+                android:text="Cuenta / Correo institucional" />
+
+            <EditText
+                android:id="@+id/etCorreo"
+                style="@style/Campo"
+                android:background="@drawable/bg_campo_texto"
+                android:importantForAutofill="no"
+                android:inputType="textEmailAddress" />
+
+            <TextView
+                android:id="@+id/txtError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Escribe un correo válido."
+                android:textColor="@color/rojo"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnReestablecer"
+                style="@style/BotonPrimario"
+                android:layout_marginTop="20dp"
+                android:text="Reestablecer cuenta" />
+        </LinearLayout>
+
+        <!-- Paso 2: aviso (el envío de correo todavía no está programado) -->
+        <LinearLayout
+            android:id="@+id/paso2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_tarjeta"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_correo"
+                    app:tint="@color/ambar" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Función en desarrollo"
+                    android:textColor="@color/texto"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:text="Por ahora la app no puede enviar el correo para recuperar tu cuenta. Pide a la coordinación del CIIS que te ayude a restablecer tu contraseña."
+                    android:textColor="@color/suave" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnRegresar"
+                style="@style/BotonPrimario"
+                android:layout_marginTop="20dp"
+                android:text="Regresar a Inicio de Sesión" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

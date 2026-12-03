@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Activar cuenta (alumnos y aliados registrados por la coordinación). Lo controla ActivarActivity.java
+     Paso 1: escribir el correo. Paso 2: crear la contraseña. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:clipToPadding="false"
+    tools:context=".ui.publico.ActivarActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnVolver"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Volver"
+                android:src="@drawable/ic_volver"
+                app:tint="@color/texto" />
+
+            <TextView
+                android:id="@+id/txtLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.05"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Activa tu cuenta"
+            android:textColor="@color/texto"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Paso 1 -->
+        <LinearLayout
+            android:id="@+id/paso1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Escribe el correo con el que te registró la coordinación."
+                android:textColor="@color/suave" />
+
+            <TextView
+                style="@style/Etiqueta"
+                android:text="Correo" />
+
+            <EditText
+                android:id="@+id/etCorreo"
+                style="@style/Campo"
+                android:background="@drawable/bg_campo_texto"
+                android:importantForAutofill="no"
+                android:inputType="textEmailAddress" />
+
+            <Button
+                android:id="@+id/btnContinuar"
+                style="@style/BotonPrimario"
+                android:layout_marginTop="20dp"
+                android:text="Continuar" />
+        </LinearLayout>
+
+        <!-- Paso 2 -->
+        <LinearLayout
+            android:id="@+id/paso2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txtCrear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:textColor="@color/suave" />
+
+            <TextView
+                style="@style/Etiqueta"
+                android:text="Contraseña nueva" />
+
+            <EditText
+                android:id="@+id/etContrasena"
+                style="@style/Campo"
+                android:background="@drawable/bg_campo_texto"
+                android:importantForAutofill="no"
+                android:inputType="textPassword" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Mínimo 8 caracteres, con letras y números."
+                android:textColor="@color/suave"
+                android:textSize="12sp" />
+
+            <TextView
+                style="@style/Etiqueta"
+                android:text="Confirma la contraseña" />
+
+            <EditText
+                android:id="@+id/etConfirmar"
+                style="@style/Campo"
+                android:background="@drawable/bg_campo_texto"
+                android:importantForAutofill="no"
+                android:inputType="textPassword" />
+
+            <Button
+                android:id="@+id/btnActivar"
+                style="@style/BotonPrimario"
+                android:layout_marginTop="20dp"
+                android:text="Activar cuenta" />
+
+            <Button
+                android:id="@+id/btnOtroCorreo"
+                style="@style/BotonSecundario"
+                android:layout_marginTop="12dp"
+                android:text="Usar otro correo" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

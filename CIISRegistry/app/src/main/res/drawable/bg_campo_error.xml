@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Campo con error (correo o contraseña incorrectos) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/tarjeta" />
+    <stroke android:width="2dp" android:color="@color/rojo" />
+    <corners android:radius="12dp" />
+</shape>
