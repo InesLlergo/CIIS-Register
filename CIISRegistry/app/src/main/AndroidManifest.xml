@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- La cámara se usa con un intent implícito (abre la app de Cámara del teléfono).
+         required="false": la app también se instala en equipos sin cámara. -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <!-- Permisos que se piden al tocar la foto (Registrar implementación, foto de perfil y evidencias) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Fotos del teléfono: Android 13+ usa READ_MEDIA_IMAGES; Android 8 a 12 usa READ_EXTERNAL_STORAGE -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CIISRegistry">
+        <!-- 1) Splash: la primera pantalla que se abre (MAIN / LAUNCHER) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CIISRegistry.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 2) Parte pública: bienvenida, proyectos, iniciar sesión, activar y recuperar cuenta -->
+        <activity android:name=".ui.publico.BienvenidaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.publico.ProyectosPublicosActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.publico.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.publico.ActivarActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.publico.RecuperarActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <!-- 3) Alumno -->
+        <activity android:name=".ui.alumno.AlumnoActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.alumno.AlumnoProyectoActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.alumno.SubirEvidenciaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.alumno.FotoPerfilActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.alumno.AgendarAsesoriaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <!-- Registrar implementación con foto (cámara o galería). Se abre desde "Mi perfil" del alumno. -->
+        <activity
+            android:name=".RegistrarImplementacionActivity"
+            android:exported="false"
+            android:label="Registrar implementación"
+            android:parentActivityName=".ui.alumno.AlumnoActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 4) Aliado -->
+        <activity android:name=".ui.aliado.AliadoActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <!-- 5) Coordinador -->
+        <activity android:name=".ui.coord.CoordActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.coord.AltaEstudianteActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.coord.AltaAliadoActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.coord.AltaMentorActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.coord.AltaProyectoActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.coord.AsignarMentoriaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.coord.ReportesActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <!-- 6) Compartidas: detalle de proyecto y pantalla de éxito -->
+        <activity android:name=".ui.comun.ProyectoDetalleActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.comun.ExitoActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Campo/Lista: el mismo fondo de los campos con una flechita a la derecha -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_campo" />
+    <item
+        android:width="24dp"
+        android:height="24dp"
+        android:drawable="@drawable/ic_flecha_abajo"
+        android:end="12dp"
+        android:gravity="end|center_vertical" />
+</layer-list>
