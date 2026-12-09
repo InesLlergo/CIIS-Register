@@ -30,7 +30,6 @@
 
 | Integrante |
 | :--- |
-| Carlos Hazel Martínez González |
 | Istak Xochit González |
 | Emiliano Bueno Aizpuru |
 | Salvador Rosales |
